@@ -10,6 +10,12 @@ permissions:
   pages: write
   id-token: write
 
+# Run one deployment at a time. A new push waits for the deployment in progress.
+# Do not cancel a deployment in progress: GitHub Pages must complete it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
